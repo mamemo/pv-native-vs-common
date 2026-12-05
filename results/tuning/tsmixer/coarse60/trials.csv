@@ -1,0 +1,11 @@
+trial,params,d_model,e_layers,dropout,val_loss,val_rmse_mw_all,best_epoch,seconds,stop_reason,n_params,peak_gpu_mem_mb,run_dir,error
+0,"{""d_model"": 256, ""dropout"": 0.05, ""e_layers"": 2}",256,2,0.05,0.015669078710483744,84.37663245186229,1,38.3,max_epochs,178756,575.2,results/tuning/tsmixer/coarse60/20261120-004720_tsmixer_coarse60_tune_t00_fold1_s0,
+1,"{""d_model"": 512, ""dropout"": 0.1, ""e_layers"": 6}",512,6,0.1,0.015095229044950155,84.59451261375648,5,84.7,max_epochs,962724,825.6,results/tuning/tsmixer/coarse60/20261120-004802_tsmixer_coarse60_tune_t01_fold1_s0,
+2,"{""d_model"": 128, ""dropout"": 0.0, ""e_layers"": 2}",128,2,0.0,0.014940960249995085,83.21171517148468,1,36.7,max_epochs,100420,454.1,results/tuning/tsmixer/coarse60/20261120-004929_tsmixer_coarse60_tune_t02_fold1_s0,
+3,"{""d_model"": 64, ""dropout"": 0.0, ""e_layers"": 1}",64,1,0.0,0.015758224158877683,82.70521659927145,9,25.1,max_epochs,41516,393.3,results/tuning/tsmixer/coarse60/20261120-005008_tsmixer_coarse60_tune_t03_fold1_s0,
+4,"{""d_model"": 512, ""dropout"": 0.3, ""e_layers"": 6}",512,6,0.3,0.014833778234310748,82.96776370273241,8,83.8,max_epochs,962724,825.6,results/tuning/tsmixer/coarse60/20261120-005035_tsmixer_coarse60_tune_t04_fold1_s0,
+5,"{""d_model"": 256, ""dropout"": 0.3, ""e_layers"": 6}",256,6,0.3,0.015651626862562516,84.66977903453521,1,80.8,max_epochs,492708,579.4,results/tuning/tsmixer/coarse60/20261120-005201_tsmixer_coarse60_tune_t05_fold1_s0,
+6,"{""d_model"": 256, ""dropout"": 0.1, ""e_layers"": 6}",256,6,0.1,0.015029143418359937,84.40971368465915,1,81.3,max_epochs,492708,579.4,results/tuning/tsmixer/coarse60/20261120-005324_tsmixer_coarse60_tune_t06_fold1_s0,
+7,"{""d_model"": 256, ""dropout"": 0.05, ""e_layers"": 8}",256,8,0.05,0.01505709624070638,83.06537934235106,3,103.0,max_epochs,649684,581.5,results/tuning/tsmixer/coarse60/20261120-005448_tsmixer_coarse60_tune_t07_fold1_s0,
+8,"{""d_model"": 512, ""dropout"": 0.0, ""e_layers"": 6}",512,6,0.0,0.015500329852755308,84.51990602240352,3,82.3,max_epochs,962724,825.6,results/tuning/tsmixer/coarse60/20261120-005633_tsmixer_coarse60_tune_t08_fold1_s0,
+9,"{""d_model"": 128, ""dropout"": 0.1, ""e_layers"": 8}",128,8,0.1,0.01536391527032369,84.85541106333628,1,100.6,max_epochs,336340,457.3,results/tuning/tsmixer/coarse60/20261120-005758_tsmixer_coarse60_tune_t09_fold1_s0,

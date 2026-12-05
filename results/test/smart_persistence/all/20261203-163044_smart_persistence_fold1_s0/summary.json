@@ -1,0 +1,16 @@
+{
+  "run_name": "smart_persistence",
+  "fold": "fold1",
+  "final_test": true,
+  "choice_counts": {
+    "last": 60
+  },
+  "val_rmse_mw_all": 89.42110112770226,
+  "val_pinball_kstar_all": 0.018724536867353515,
+  "best_val_loss": 0.018724536867353515,
+  "test_rmse_mw_all": 95.72045190405953,
+  "test_pinball_kstar_all": 0.018812266322761794,
+  "test_loss": 0.018812266322761794,
+  "seconds": 4.6,
+  "run_dir": "results/test/smart_persistence/all/20261203-163044_smart_persistence_fold1_s0"
+}

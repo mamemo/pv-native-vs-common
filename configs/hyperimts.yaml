@@ -1,0 +1,36 @@
+# HyperIMTS (hypergraph over observations, time stamps and series) on observation sets.
+# Settings: the best of a 20-trial random search on fold 1 (regime iii, <= 20 epochs per trial, validation
+# pinball loss 0.01033): d_model 256, 2 layers, 4 heads. Not retuned. The temporal-support embedding is on:
+# each series' (sampling interval, averaging window) in the current regime, log1p, a 2-layer MLP added to
+# the observation encoding (last layer zero-initialised, so training starts from the plain model).
+# Reduced form, in every regime: the observation-to-observation self-attention (node_self_update) is
+# switched off. With it, training diverged in all three regimes (losses up to 1e5 within a few epochs, best
+# epochs 1-15); without it, training is stable. This is also the form the settings were searched with: the
+# PyOmniTS module drops that step by itself when it runs out of memory, which most likely happened in the search.
+run_name: hyperimts
+task: imts
+seed: 0
+deterministic: true
+device: auto
+regimes: [coarse60, ffill_1min, native]
+data: {}
+model:
+  name: hyperimts
+  d_model: 256
+  n_layers: 2
+  n_heads: 4
+  use_support_emb: true
+  support_hidden: 32
+  support_emb_input: real
+  obs_self_attention: false   # reduced form: no observation-to-observation self-attention (see header)
+train:
+  batch_size: 32
+  eval_batch_size: 256        # evaluation only; does not change results
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  max_epochs: 100
+  patience: 10
+  mixed_precision: true
+regime_overrides:             # memory only (regime ii holds ~4x more observations per window)
+  ffill_1min: {train: {eval_batch_size: 32}}

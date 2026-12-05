@@ -1,0 +1,22 @@
+run_name: tsmixer_coarse60_tune_t01
+task: grid
+seed: 0
+deterministic: true
+device: auto
+data:
+  regime: coarse60
+model:
+  name: tsmixer
+  d_model: 512
+  e_layers: 6
+  dropout: 0.1
+train:
+  batch_size: 32
+  eval_batch_size: 2048
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  max_epochs: 10
+  patience: 10
+  mixed_precision: true
+fold: fold1

@@ -1,0 +1,27 @@
+# Phase 0 smoke test: checks seeding, logging, checkpointing and git provenance.
+run_name: dummy
+task: dummy
+seed: 0
+fold: fold1          # walk-forward fold (configs/split.yaml)
+deterministic: true
+device: auto          # cuda if available, else cpu
+
+data:
+  n_features: 16
+  n_targets: 4
+  n_train: 2048
+  n_val: 512
+
+model:
+  hidden: 64
+  dropout: 0.1
+
+# Shared training protocol
+train:
+  batch_size: 32
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  max_epochs: 20
+  patience: 10
+  mixed_precision: true   # only active on CUDA

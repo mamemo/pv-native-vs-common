@@ -1,0 +1,40 @@
+# Crossformer (segment embedding, two-stage attention across time and across series; quantile outputs per
+# decoder layer, summed). `model` is tuning trial 0 (authors' defaults: d_model 512, 8 heads, 2 layers,
+# d_ff 2048, segments of 12 steps, router factor 1, dropout 0.05). Tuned separately for each regime on fold 1.
+run_name: crossformer
+task: grid
+seed: 0
+deterministic: true
+device: auto
+regimes: [coarse60, ffill_1min]
+data: {}
+model:
+  name: crossformer
+  d_model: 512
+  n_heads: 8
+  e_layers: 2
+  d_ff: 2048
+  patch_len: 12
+  factor: 1
+  dropout: 0.05
+train:
+  batch_size: 32
+  eval_batch_size: 512        # evaluation only; does not change results
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  max_epochs: 100
+  patience: 10
+  mixed_precision: true       # bfloat16 autocast
+tuning:
+  fold: fold1
+  trials: 10
+  max_epochs: 10
+search:
+  d_model: [64, 128, 256, 512]
+  n_heads: [2, 4, 8]
+  e_layers: [1, 2, 3]
+  d_ff: [128, 256, 512, 2048]
+  patch_len: [6, 10, 12, 20, 30]
+  factor: [1, 3, 5]
+  dropout: [0.0, 0.05, 0.1, 0.2]

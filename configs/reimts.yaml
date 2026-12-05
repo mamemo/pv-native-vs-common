@@ -1,0 +1,38 @@
+# ReIMTS with a GraFITi backbone (recursive multi-scale: the 180-min span of context + forecast is
+# processed whole, then in sub-spans of 90 min; the forecast comes from the last sub-span).
+# Settings: the best of a 20-trial random search on fold 1 (regime iii, <= 20 epochs per trial, validation
+# pinball loss 0.01015): d_model 256, 2 layers, 2 heads, scales [90]. Not retuned. Batches of 16 with
+# gradient accumulation over 2: one optimizer step per 32 samples, as in the search, with half the memory
+# (regime ii does not fit at 32 on a 16 GB GPU).
+# Regimes (i) and (ii): temporal-support embedding on (as for HyperIMTS), at most 100 epochs.
+# Regime (iii): as in the tuning search, temporal-support embedding off and at most 20 epochs, so the
+# learning-rate warm-up and cosine decay span 20 epochs (regime_overrides below).
+run_name: reimts
+task: imts
+seed: 0
+deterministic: true
+device: auto
+regimes: [coarse60, ffill_1min, native]
+data: {}
+model:
+  name: reimts
+  d_model: 256
+  n_layers: 2
+  n_heads: 2
+  patch_len_list: [90]
+  use_support_emb: true
+  support_hidden: 32
+  support_emb_input: real
+train:
+  batch_size: 16
+  grad_accum_steps: 2         # effective batch 32
+  eval_batch_size: 128        # evaluation only; does not change results
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  max_epochs: 100
+  patience: 10
+  mixed_precision: true
+regime_overrides:
+  ffill_1min: {train: {eval_batch_size: 16}}
+  native: {model: {use_support_emb: false}, train: {max_epochs: 20}}

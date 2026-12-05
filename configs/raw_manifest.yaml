@@ -1,0 +1,52 @@
+# Written by scripts/data/freeze_raw.py. Do not edit checksums by hand.
+# Checksums of the files used for the published results; `freeze_raw.py --verify` checks a copy of the
+# data against them. Data compiled anew (data/README.md) will differ: freeze it as a new version.
+sources:
+  sensor:
+    active: v1
+    versions:
+      v1:
+        frozen_utc: '2026-10-30T10:35:58+00:00'
+        note: Plant SCADA export as received (already 'cleaned' upstream), Gulf time,
+          1-min
+        sha256:
+          PV_plant_dataset.csv: 08c47c1bdda32b2e529d86ec15766449264dcc2c2a7bac18e2a34cd75d666ab1
+  merra2_aerosol:
+    active: v1
+    versions:
+      v1:
+        frozen_utc: '2026-10-30T10:35:58+00:00'
+        note: M2T1NXAER v5.12.4, 2023-2025 complete, UTC hourly midpoints
+        sha256:
+          merra_aer_fields_timeseries.csv: ba1fb5565718481bd8e1ad1c0105eb24b6b0c00056e5b5a6bdbc42c8877ac370
+          merra_dust_fields_timeseries.csv: 432bd8550b8529a24f772259e13c559e02a4fdb2d5976480b3af81f10116482b
+          merra_extraction_metadata.json: 9774864f746e32010d7bb0b6ac00678d7d65e8b0a03839320c3660882ed82ada
+          merra_variable_metadata.csv: 611e35271e1180893cb29a8bbcf05700c638effe9218f0e9c0603ee7ca96fdec
+          merra_missing_values.csv: 4d6817d788f35057f0ebb9d1fcb68b3842b7ad5b9bba2da2157526cb7c853b37
+  irbt:
+    active: v1
+    versions:
+      v1:
+        frozen_utc: '2026-10-31T16:43:56+00:00'
+        note: Final. 2023-2024 from merra_irbt_timeseries.csv; 2025 GPM_MERGIR plant
+          pixel (1.47 km). irbt_timeseries.csv was hand-edited after extraction (2
+          missing slots on 2025-05-25 set to 329 K); the unedited original is kept inside
+          irbt_outputs.zip. The pipeline reads irbt_timeseries.csv.
+        sha256:
+          merra_irbt_timeseries.csv: f8614361d50fa6909915e5f6b4df08cbb52303ca0839489ea9b7a45b4d15578c
+          irbt_prompt.md: 0caf134ea47dc6a9e9061f7b0ed2d17038819ca8415194e6431b13570b5bdd3c
+          irbt_timeseries.csv: 258fb2b53f441e026f5155e4b605ed6ea2e69998b1f23e294a9a73be51c1fdc9
+          irbt_outputs.zip: 6a196612e53c89fc5bf14028e74ba507d1a314087a0744272534c78ceab02aae
+          irbt_metadata.json: 40e511dd6aecebef66af5155314a785a9b7e204243ee9a669f8f10bf46ff4a8b
+          irbt_coverage.csv: 6961e9e5220e5b3a84c9021efccd361eda968cfdc050d9e795aba22d0fe4d140
+  merra2_cloud:
+    active: v1
+    versions:
+      v1:
+        frozen_utc: '2026-10-31T16:43:56+00:00'
+        note: M2T1NXRAD v5.12.4 CLDTOT/TAUTOT, 2023-2025 complete, UTC hourly midpoints,
+          grid 24.0N 54.375E (22.7 km)
+        sha256:
+          merra_cloud_fields_timeseries.csv: 085e925e8b901d400c36530f0b2f9ca52dfc4df6dcf4d364f69daa4ec55c486b
+          merra_cloud_metadata.json: f0a41dfd2888aa07425c408f0aaa8adb7bd98de4e296334b889e7a034e059fee
+          merra_cloud_coverage.csv: 98e441b76c738d7c230f688c276654200f5a36a54cc82ef78a1c534362179277

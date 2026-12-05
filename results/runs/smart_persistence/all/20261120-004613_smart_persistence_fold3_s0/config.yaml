@@ -1,0 +1,9 @@
+run_name: smart_persistence
+fold: fold3
+seed: 0
+variants:
+  last: 1
+  mean5: 5
+  mean15: 15
+choice_by: validation RMSE (MW) per horizon
+quantiles_from: training-block k* errors

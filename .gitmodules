@@ -1,0 +1,3 @@
+[submodule "external/PyOmniTS"]
+	path = external/PyOmniTS
+	url = https://github.com/Ladbaby/PyOmniTS

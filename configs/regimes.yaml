@@ -1,0 +1,34 @@
+# Input regimes and ablations. Every regime keeps power history (k*) at its
+# native 1-min rate. Series ids are the model inputs after the target construction transforms.
+
+groups:
+  power: [active_power]                       # k* history (the target itself)
+  irradiance: [poa_irrad, ghi]                # clear-sky indices, 1 min
+  weather: [temperature, humidity, wind_speed, wind_dir_sin, wind_dir_cos]   # 1 min
+  irbt: [IRBT_K]                              # 30 min, instantaneous
+  merra: [BCFLUXU, BCFLUXV, OCFLUXU, OCFLUXV, SSFLUXU, SSFLUXV, SUFLUXU, SUFLUXV, SO4SMASS, SSSMASS,
+          OCSMASS, BCSMASS, SSEXTTAU, BCEXTTAU, SUEXTTAU, OCEXTTAU, DUEXTTAU, DUFLUXU, DUFLUXV, DUSMASS,
+          TOTEXTTAU, CLDTOT, TAUTOT]          # 60 min hourly averages
+
+# coarsen: {group: minutes}  average into clock-aligned bins (value stamped at the bin centre,
+#                            available at the bin end)
+# drop: [groups]             remove the group
+# ffill_1min: true           every series forward-filled onto the 1-min grid (regime ii)
+regimes:
+  native:            {}                                                          # regime iii (E2, E3)
+  ffill_1min:        {ffill_1min: true}                                          # regime ii (E3; grid models)
+  coarse60:          {coarsen: {irradiance: 60, weather: 60, irbt: 60}}          # regime i (E3, E10 matched)
+  power_only:        {drop: [irradiance, weather, irbt, merra]}                  # PatchTST (E1)
+  e4a_1min_to_60:    {coarsen: {irradiance: 60, weather: 60}}                    # E4 condition A
+  e4b_irbt_to_60:    {coarsen: {irbt: 60}}                                       # E4 condition B
+  e10_drop_irradiance: {drop: [irradiance]}                                      # E10 A, native
+  e10_drop_weather:    {drop: [weather]}
+  e10_drop_irbt:       {drop: [irbt]}
+  e10_drop_merra:      {drop: [merra]}
+  e10_matched_drop_irradiance: {coarsen: {irradiance: 60, weather: 60, irbt: 60}, drop: [irradiance]}  # E10 A, matched
+  e10_matched_drop_weather:    {coarsen: {irradiance: 60, weather: 60, irbt: 60}, drop: [weather]}
+  e10_matched_drop_irbt:       {coarsen: {irradiance: 60, weather: 60, irbt: 60}, drop: [irbt]}
+  e10_matched_drop_merra:      {coarsen: {irradiance: 60, weather: 60, irbt: 60}, drop: [merra]}
+  e10_1min_to_5:     {coarsen: {irradiance: 5, weather: 5}}                      # E10 C
+  e10_1min_to_15:    {coarsen: {irradiance: 15, weather: 15}}
+  e10_1min_to_30:    {coarsen: {irradiance: 30, weather: 30}}

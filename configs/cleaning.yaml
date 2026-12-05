@@ -1,0 +1,94 @@
+# Cleaning rules. Read by src/data/cleaning.py and scripts/data/clean.py.
+# Thresholds were chosen by inspecting the plant data during development.
+
+reference_capacity_mw: 1640
+
+# --- Gap handling: the final dataset has no missing values -----------------------------
+gaps:
+  max_fill_min: 60          # gaps up to this length are linearly interpolated at the series' own rate
+                            # longer gaps: only the missing timestamps are removed, and the gap period
+                            # is written to exclusions.parquet (reason: data_gap)
+
+# --- Plausibility flags: values are flagged and reported, never removed -----------------
+plausibility:
+  ranges:                   # [min, max]; null = no bound
+    active_power: [0, 1722]           # 1.05 x reference capacity
+    temperature: [0, 55]
+    humidity: [0, 100]
+    wind_speed: [0, 35]
+    wind_direction: [0, 360]
+    IRBT_K: [180, 340]                # GPM_MERGIR stores 75 K + byte; 75 K = empty byte (kept by decision)
+    CLDTOT: [0, 1]
+    TAUTOT: [0, null]
+  nonnegative_suffixes: [EXTTAU, SMASS]   # MERRA-2 optical depths and surface mass concentrations
+  irradiance_clear_sky_factor: 1.5        # GHI > 1.5 x clear-sky GHI + 50 W/m2, POA > 1.5 x (DNI+DHI)_clear + 50
+  irradiance_margin_wm2: 50
+  night_irradiance_wm2: 30                # irradiance above this with the sun below -5 degrees
+  flatline_min: 10                        # same value repeated this many daylight minutes
+  spike_threshold:                        # single value far from both neighbours, which agree with each other
+    active_power: 246                     # 15 % of capacity
+    poa_irrad: 300
+    ghi: 300
+    temperature: 3
+    humidity: 10
+    wind_speed: 8
+
+# Periods where a sensor looks biased.
+# Values are flagged "suspect_sensor_bias" and kept; no data is changed or removed.
+suspect_periods:
+  - series: [poa_irrad, ghi]
+    start: "2025-10-16"
+    end: "2025-11-03"
+    note: >-
+      Daily energy per unit irradiance is 27-35 % above normal against both POA and GHI,
+      then returns to normal on 2025-11-04: both irradiance sensors most likely read low
+      (e.g. dust on the sensors, then cleaned).
+
+# Periods where the sensor file contains fabricated values (upstream processing). The values
+# are kept but the period becomes an exclusion (reason: data_artifact), so sample construction skips the
+# forecast examples that touch it.
+manual_exclusions:
+  - start: "2024-04-16 17:20"
+    end: "2024-04-16 18:30"
+    note: >-
+      POA jumps 5 -> 288 W/m2 (17:23), power 1 -> 445 MW (17:28) and GHI 1 -> 127 W/m2 (17:43),
+      each then declines smoothly and all cut to exactly 0 at 18:02 with the sun 9 deg up during
+      a storm. Not physical; would create a fake 455 MW ramp.
+
+# --- Clock check (sensor vs clear-sky timing) -------------------------------------------
+clock:
+  max_lag_min: 15
+  correct_if_abs_offset_min: 2            # shift sensor timestamps only if the median offset is at least this
+
+# --- Curtailment and outage detection (see detect_curtailment in src/data/cleaning.py) ---
+curtailment:
+  clear_sky:
+    ghi_kt_range: [0.85, 1.25]            # measured GHI / clear-sky GHI
+    ghi_kt_max_std: 0.02                  # over the window below
+    poa_max_rel_std: 0.03                 # POA std / POA mean over the window below
+    window_min: 15
+  min_poa_wm2: 300
+  expected_ratio_quantile: 0.9            # monthly reference P/POA ratio from clear, unclipped minutes
+  shortfall_ratio: 0.85                   # flag when power < 0.85 x expected power
+  min_duration_min: 15
+  merge_gap_min: 10                       # join flagged runs separated by short breaks
+  # Classification of each period (median power / expected = "depth"):
+  deep_shortfall_ratio: 0.75              # depth <= 0.75: curtailment, any duration >= 15 min
+  moderate_min_duration_min: 60           # 0.75 < depth <= 0.85: curtailment only if >= 60 min ...
+  follows_irradiance:                     # ... and power does NOT follow irradiance smoothly:
+    min_corr: 0.9                         #   corr(power, expected) >= 0.9 and
+    max_rel_std: 0.02                     #   std(power / expected) <= 0.02 -> "derate", kept as data
+  extend:                                 # grow each curtailment period while the shortfall persists,
+    rolling_window_min: 15                #   even where the sky test fails (e.g. noisy POA):
+    max_ratio: 0.85                       #   15-min rolling median of power / expected < 0.85, POA > min_poa_wm2
+  cloud_veto:                             # a curtailment minute is re-labelled as cloud when BOTH:
+    irbt_cloud_below_k: 285               #   cloud evidence: satellite IRBT (nearest half-hour) < 285 K, OR
+    irbt_tolerance_min: 15
+    ghi_enhancement_kt: 1.2               #   GHI > 1.2 x clear-sky within +/- 15 min (sunlight reflected
+    enhancement_window_min: 31            #   off nearby cloud edges; IRBT misses broken cloud over hot ground), and
+    jumpy_power_mw_per_min: 10            #   power jumps like cloud shadows: 15-min rolling median |dP| > 10 MW/min
+    window_min: 15                        #   (setpoints change ~1 MW/min)
+  outage:
+    max_power_frac: 0.02                  # power below 2 % of capacity ...
+    min_poa_wm2: 300                      # ... while POA is above this
+    min_duration_min: 5

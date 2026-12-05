@@ -1,0 +1,12 @@
+# Input regimes of the study. Names refer to the regime definitions of the shared data store
+# (configs/regimes.yaml). Power history (k*) is always at its 1-min rate.
+#   i   coarse60    every non-power input averaged to a common 60-min resolution (clock-aligned hourly bins,
+#                   a value is available at the end of its bin); 1-min power history kept
+#   ii  ffill_1min  every input forward-filled onto a common 1-min grid (latest available value)
+#   iii native      every input at its native rate (1 min, 30 min, 60 min), observations at their own times
+# Grid models see (i) and (ii) on the 1-min grid (forward-filled, availability-aware); native-rate models
+# see (i) and (ii) as observation sets and (iii) as the raw observations.
+labels:
+  coarse60: "(i) common 60 min"
+  ffill_1min: "(ii) common 1 min"
+  native: "(iii) native rates"

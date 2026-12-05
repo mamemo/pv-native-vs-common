@@ -1,0 +1,96 @@
+# Time conventions and units of every raw source.
+# Read by src/data/sources.py and scripts/make_inventory.py.
+# "unknown" marks facts still to confirm; cleaning checks them against the data.
+# `timezone` is the zone the FILE uses; the loader converts everything to Gulf time (Asia/Dubai, UTC+4).
+
+sensor:
+  raw_source: sensor
+  description: Plant SCADA, inverter and weather-station variables of the PV plant
+  file: PV_plant_dataset.csv
+  time_column: timestamp
+  time_format: "%Y-%m-%d %H:%M:%S"
+  timezone: Asia/Dubai            # Gulf Standard Time, UTC+4, no daylight saving
+  timestamp_marks: instant         # value is the reading at the nominal timestamp (confirmed by user 2026-10-30)
+  value_type: instantaneous
+  latency_min: 0                   # assumed available in real time at the plant
+  upstream_processing: >-
+    File is the output of an earlier cleaning step ("cleaned_dataset"). It has one row
+    for every minute from 2023-05-18 to 2025-12-01 with no missing values; what the
+    Cleaning did (gap filling, clipping, resampling) is unknown.
+  variables:
+    active_power:   {unit: MW,      group: power,      note: "Gross AC active power, sum of all inverters"}
+    poa_irrad:      {unit: W/m2,    group: irradiance}
+    ghi:            {unit: W/m2,    group: irradiance}
+    temperature:    {unit: degC,    group: weather}
+    humidity:       {unit: "%",     group: weather}
+    wind_speed:     {unit: m/s,     group: weather}
+    wind_direction: {unit: deg,     group: weather}
+
+merra2_aer:
+  raw_source: merra2_aerosol
+  description: MERRA-2 M2T1NXAER v5.12.4 aerosol fields, nearest grid point 24.0N 54.375E
+  file: merra_aer_fields_timeseries.csv
+  time_column: Timestamp_UTC
+  time_format: ISO8601
+  timezone: UTC
+  timestamp_marks: centre          # midpoint of the hourly averaging interval (extraction metadata)
+  value_type: 1-hour average
+  interval_min: 60
+  latency_min: unknown             # reanalysis, published weeks after the fact; not available in real time
+  variables_from: merra_variable_metadata.csv
+  group: satellite
+
+merra2_dust:
+  raw_source: merra2_aerosol
+  description: MERRA-2 M2T1NXAER v5.12.4 dust and total AOT, nearest grid point 24.0N 54.375E
+  file: merra_dust_fields_timeseries.csv
+  time_column: Timestamp_UTC
+  time_format: ISO8601
+  timezone: UTC
+  timestamp_marks: centre
+  value_type: 1-hour average
+  interval_min: 60
+  latency_min: unknown
+  variables_from: merra_variable_metadata.csv
+  group: satellite
+
+merra2_cloud:
+  raw_source: merra2_cloud
+  description: MERRA-2 M2T1NXRAD v5.12.4 total cloud fraction and in-cloud optical thickness, grid point 24.0N 54.375E (22.7 km)
+  file: merra_cloud_fields_timeseries.csv
+  time_column: Timestamp_UTC
+  time_format: ISO8601
+  timezone: UTC
+  timestamp_marks: centre          # 00:30 represents 00:00-01:00 UTC (extraction metadata)
+  value_type: 1-hour average
+  interval_min: 60
+  latency_min: unknown             # reanalysis, not available in real time
+  group: satellite
+  variables:
+    CLDTOT: {unit: "1", group: satellite, description: "Total cloud area fraction (0-1)"}
+    TAUTOT: {unit: "1", group: satellite, description: "In-cloud optical thickness of all clouds"}
+
+irbt:
+  raw_source: irbt
+  description: >-
+    IR brightness temperature (cloud-top temperature), GPM_MERGIR, ~4 km, 30 min, same
+    location for all years. Two extraction files joined at 2025-01-01 00:00 UTC; their
+    distributions match across the join.
+  timezone: UTC
+  timestamp_marks: instant         # value at the nominal half-hour (confirmed by user 2026-10-30)
+  value_type: instantaneous image
+  interval_min: 30
+  latency_min: unknown             # GPM_MERGIR near-real-time latency to confirm
+  group: satellite
+  variables:
+    IRBT_K: {unit: K, group: satellite}
+  parts:
+    - file: merra_irbt_timeseries.csv          # 2023-2024
+      time_column: Time_UTC
+      time_format: "%m/%d/%Y %H:%M"
+      rename: {IRBT_at_station_K: IRBT_K}
+    - file: irbt_timeseries.csv                # 2025, pixel 24.1419N 54.5493E (1.47 km from the plant)
+      # 2 missing slots (2025-05-25 08:30, 09:00 UTC) filled by the user with 329 K;
+      # the unfilled original is kept in irbt_outputs.zip.
+      time_column: Timestamp_UTC
+      time_format: ISO8601

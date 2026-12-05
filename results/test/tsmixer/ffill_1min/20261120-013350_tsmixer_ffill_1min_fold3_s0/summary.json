@@ -1,0 +1,20 @@
+{
+  "source_run": "20261120-013350_tsmixer_ffill_1min_fold3_s0",
+  "fold": "fold3",
+  "best_epoch": 8,
+  "val_max_abs_diff_kstar": 0.0,
+  "val_rmse_saved": 102.043,
+  "val_rmse_repredicted": 102.043,
+  "val_check": true,
+  "test_rmse_mw_all": 79.05780930436242,
+  "test_pinball_kstar_all": 0.01296125585089415,
+  "n_test_issue_times": 102089,
+  "seconds": 2.6,
+  "source_run_dir": "results/runs/tsmixer/ffill_1min/20261120-013350_tsmixer_ffill_1min_fold3_s0",
+  "evaluated": "2026-12-03T16:32:10",
+  "git": {
+    "commit": "9e5d88155797f1d16de0cff1bdc5e6868242bc11",
+    "dirty": false,
+    "pyomnits_commit": "1e639b3a0aaa5dd69b1b6d09e4e714ea71b9e7b2"
+  }
+}

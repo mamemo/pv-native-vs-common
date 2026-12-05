@@ -1,0 +1,50 @@
+# Plant data
+plant_capacity_winter: 1500 #PPA MWac
+plant_capacity_summer: 1640 #PPA MWac
+pv_modules_capacity: 2101.17 #DC MWp
+pv_module_type: bi-facial
+inverter_type: string
+latitude: 24.128761
+longitude: 54.548256
+tracking_mechanism: tracking
+
+# --- Added during data collection. No further plant documentation is available (2026-10-31). ---
+altitude_m: 37
+timezone_local: Asia/Dubai # UTC+4, no daylight saving
+
+target:
+    variable: active_power
+    definition: Gross AC active power, sum of all inverters (summed upstream, before export)
+    unit: MW
+    # One reference capacity for ramp thresholds and nRMSE. Monthly peaks plateau at
+    # ~1645-1650 MW in summer 2023-2025, consistent with the 1640 MWac summer PPA limit.
+    reference_capacity_mw: 1640
+
+# Tracker geometry is not documented. Target construction starts from the typical values below and
+# fits max_rotation_deg and gcr to measured POA on clear training days; fitted values
+# replace these and keep `source: estimated`.
+tracker:
+    source: estimated (max_rotation_deg, gcr); others assumed
+    type: single_axis
+    axis_azimuth_deg: 180 # north-south axis
+    axis_tilt_deg: 0
+    max_rotation_deg: 30 # estimated per fold (fold1 30, fold2 30, fold3 35); see configs/folds/<fold>/clearsky_model.yaml
+    gcr: 0.65 # estimated per fold (fold1 0.65, fold2 0.65, fold3 0.6); see configs/folds/<fold>/clearsky_model.yaml
+    backtracking: true
+    albedo: 0.35 # typical desert sand; only matters for bifacial rear-side gain
+    bifaciality: 0.7 # typical bifacial module
+
+inverters:
+    count: unknown # not needed: the target is the plant total
+    all_report_every_timestamp: unknown # summing is done upstream; cannot be checked from our file
+
+commissioning_date: unknown # data starts 2023-05-18 with summer peaks already at the export limit
+capacity_changes: none known
+
+operational_logs:
+    curtailment: none available
+    setpoints: none available
+    outages: none available
+    maintenance: none available
+    panel_cleaning: none available
+    # Consequence: cleaning flags curtailment/outages from the data only.

@@ -1,0 +1,20 @@
+{
+  "source_run": "20261121-032643_hyperimts_ffill_1min_fold2_s0",
+  "fold": "fold2",
+  "best_epoch": 10,
+  "val_max_abs_diff_kstar": 0.0,
+  "val_rmse_saved": 77.255,
+  "val_rmse_repredicted": 77.255,
+  "val_check": true,
+  "test_rmse_mw_all": 117.57301619313122,
+  "test_pinball_kstar_all": 0.017239697723549538,
+  "n_test_issue_times": 72340,
+  "seconds": 241.7,
+  "source_run_dir": "results/runs/hyperimts/ffill_1min/20261121-032643_hyperimts_ffill_1min_fold2_s0",
+  "evaluated": "2026-12-03T16:43:35",
+  "git": {
+    "commit": "9e5d88155797f1d16de0cff1bdc5e6868242bc11",
+    "dirty": false,
+    "pyomnits_commit": "1e639b3a0aaa5dd69b1b6d09e4e714ea71b9e7b2"
+  }
+}

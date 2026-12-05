@@ -1,0 +1,1 @@
+This run was started with the observation self-attention on. The PyOmniTS module switched it off by itself (from the first training batch (out of memory at batch 32)) and the run continued in the reduced form. `obs_self_attention: false` was added to config.yaml afterwards (2026-11-24) to record that; nothing else was changed.

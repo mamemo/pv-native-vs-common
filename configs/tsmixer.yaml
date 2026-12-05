@@ -1,0 +1,32 @@
+# TSMixer (all-MLP: time mixing and channel mixing blocks; quantile head on the mixed k* sequence).
+# `model` is tuning trial 0 (authors' settings: e_layers 2, d_model 256, dropout 0.05). Tuned separately for
+# each regime on fold 1.
+run_name: tsmixer
+task: grid
+seed: 0
+deterministic: true
+device: auto
+regimes: [coarse60, ffill_1min]
+data: {}
+model:
+  name: tsmixer
+  d_model: 256
+  e_layers: 2
+  dropout: 0.05
+train:
+  batch_size: 32
+  eval_batch_size: 2048       # evaluation only; does not change results
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  max_epochs: 100
+  patience: 10
+  mixed_precision: true       # bfloat16 autocast
+tuning:
+  fold: fold1
+  trials: 10
+  max_epochs: 10
+search:
+  d_model: [64, 128, 256, 512]
+  e_layers: [1, 2, 4, 6, 8]
+  dropout: [0.0, 0.05, 0.1, 0.3]

@@ -1,0 +1,26 @@
+run_name: hyperimts_ffill_1min
+task: imts
+seed: 0
+deterministic: true
+device: auto
+data:
+  regime: ffill_1min
+model:
+  name: hyperimts
+  d_model: 256
+  n_layers: 2
+  n_heads: 4
+  use_support_emb: true
+  support_hidden: 32
+  support_emb_input: real
+  obs_self_attention: false
+train:
+  batch_size: 32
+  eval_batch_size: 32
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  max_epochs: 100
+  patience: 10
+  mixed_precision: true
+fold: fold2

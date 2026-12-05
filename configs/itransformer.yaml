@@ -1,0 +1,35 @@
+# iTransformer (every input series is one token; the k* token feeds the quantile head).
+# `model` is tuning trial 0 (authors' defaults). Tuned separately for each regime on fold 1.
+run_name: itransformer
+task: grid
+seed: 0
+deterministic: true
+device: auto
+regimes: [coarse60, ffill_1min]
+data: {}
+model:
+  name: itransformer
+  d_model: 128
+  n_heads: 4
+  e_layers: 2
+  d_ff: 256
+  dropout: 0.1
+train:
+  batch_size: 32
+  eval_batch_size: 2048       # evaluation only; does not change results
+  lr: 1.0e-3
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  max_epochs: 100
+  patience: 10
+  mixed_precision: true       # bfloat16 autocast
+tuning:
+  fold: fold1
+  trials: 10
+  max_epochs: 10              # cosine schedule over the 10 epochs
+search:
+  d_model: [64, 128, 256]
+  n_heads: [2, 4, 8]
+  e_layers: [1, 2, 3, 4]
+  d_ff: [128, 256, 512]
+  dropout: [0.0, 0.1, 0.2, 0.3]

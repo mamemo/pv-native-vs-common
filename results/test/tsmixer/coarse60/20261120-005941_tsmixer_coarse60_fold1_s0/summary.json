@@ -1,0 +1,20 @@
+{
+  "source_run": "20261120-005941_tsmixer_coarse60_fold1_s0",
+  "fold": "fold1",
+  "best_epoch": 12,
+  "val_max_abs_diff_kstar": 0.0,
+  "val_rmse_saved": 83.077,
+  "val_rmse_repredicted": 83.077,
+  "val_check": true,
+  "test_rmse_mw_all": 94.41648661368289,
+  "test_pinball_kstar_all": 0.01832670267396901,
+  "n_test_issue_times": 86049,
+  "seconds": 3.3,
+  "source_run_dir": "results/runs/tsmixer/coarse60/20261120-005941_tsmixer_coarse60_fold1_s0",
+  "evaluated": "2026-12-03T16:31:40",
+  "git": {
+    "commit": "9e5d88155797f1d16de0cff1bdc5e6868242bc11",
+    "dirty": false,
+    "pyomnits_commit": "1e639b3a0aaa5dd69b1b6d09e4e714ea71b9e7b2"
+  }
+}

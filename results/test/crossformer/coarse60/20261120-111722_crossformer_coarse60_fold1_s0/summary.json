@@ -1,0 +1,20 @@
+{
+  "source_run": "20261120-111722_crossformer_coarse60_fold1_s0",
+  "fold": "fold1",
+  "best_epoch": 56,
+  "val_max_abs_diff_kstar": 0.0,
+  "val_rmse_saved": 79.069,
+  "val_rmse_repredicted": 79.069,
+  "val_check": true,
+  "test_rmse_mw_all": 93.68660169481355,
+  "test_pinball_kstar_all": 0.01569150430117909,
+  "n_test_issue_times": 86049,
+  "seconds": 6.8,
+  "source_run_dir": "results/runs/crossformer/coarse60/20261120-111722_crossformer_coarse60_fold1_s0",
+  "evaluated": "2026-12-03T16:32:20",
+  "git": {
+    "commit": "9e5d88155797f1d16de0cff1bdc5e6868242bc11",
+    "dirty": false,
+    "pyomnits_commit": "1e639b3a0aaa5dd69b1b6d09e4e714ea71b9e7b2"
+  }
+}

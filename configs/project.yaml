@@ -1,0 +1,26 @@
+# Project-wide constants. Fixed for the whole project.
+capacity_mw: 1640                  # reference capacity for nRMSE and ramp thresholds
+solar_elevation_threshold_deg: 10  # issue times and scored target minutes need the sun above this
+context_min: 120                   # input window before the issue time
+horizon_min: 60                    # forecast every minute up to 60 min ahead
+focus_horizons_min: [1, 5, 10, 15, 30, 45, 60]
+kstar_clip: [0.0, 1.5]
+
+# Walk-forward validation (expanding window). Fold k: train = every day before its validation
+# month; validation = the month before its test block; test = the next `test_months` months.
+# Every experiment runs on every fold. See scripts/data/make_split.py.
+walk_forward:
+  first_test_start: "2024-08-01"   # fold 1 trains on 2023-05-18..2024-04-30 (~1 year)
+  test_months: 5                   # equal blocks: Aug-Dec 2024, Jan-May 2025, Jun-Oct 2025
+  val_months: 3                    # a full season, so every validation block has cloudy days
+  n_folds: 3
+  definitions_fold: fold1          # evaluation definitions (ramps, sky classes) are fitted on this
+                                   # fold's training days, which precede every test period
+
+# Sample definition
+train_issue_stride_min: 5          # training keeps every 5th issue time; validation and test keep all
+availability:                      # an observation enters a sample only once it is available
+  sensor_latency_min: 0            # plant SCADA: real time
+  merra2: end_of_interval          # hourly average stamped at midpoint T -> available at T + 30 min
+  merra2_extra_latency_min: 0      # MERRA-2 stands in for an operational product (stated in the report)
+  irbt_latency_min: 0              # DECISION (2026-11-01): an image is available at its scan time (best case)

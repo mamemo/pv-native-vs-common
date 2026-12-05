@@ -1,0 +1,20 @@
+{
+  "source_run": "20261130-032227_reimts_native_fold3_s0",
+  "fold": "fold3",
+  "best_epoch": 10,
+  "val_max_abs_diff_kstar": 0.0,
+  "val_rmse_saved": 93.352,
+  "val_rmse_repredicted": 93.352,
+  "val_check": true,
+  "test_rmse_mw_all": 67.74618560627412,
+  "test_pinball_kstar_all": 0.009964161605861563,
+  "n_test_issue_times": 102089,
+  "seconds": 209.3,
+  "source_run_dir": "results/runs/reimts/native/20261130-032227_reimts_native_fold3_s0",
+  "evaluated": "2026-12-03T17:39:49",
+  "git": {
+    "commit": "9e5d88155797f1d16de0cff1bdc5e6868242bc11",
+    "dirty": false,
+    "pyomnits_commit": "1e639b3a0aaa5dd69b1b6d09e4e714ea71b9e7b2"
+  }
+}

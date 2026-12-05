@@ -1,0 +1,8 @@
+# Day classes for the evaluation by sky condition (pvcompare/sky.py). Thresholds on the daily variability
+# index (std of the 1-min changes of k* over daylight minutes), fitted once on the training days of fold 1
+# and used unchanged on every fold. Frozen: do not edit after the first results.
+variability_index: std of 1-min changes of k* over daylight minutes (sun > 10 deg, excluded periods left out)
+min_usable_minutes: 240        # days with fewer usable minutes get no class
+low_max: 0.0067                # low variability: index <= low_max (valley of the bimodal log-index histogram, Otsu)
+high_min: 0.02614              # high variability: index > high_min (90th percentile of fold-1 training days)
+                               # medium variability: in between

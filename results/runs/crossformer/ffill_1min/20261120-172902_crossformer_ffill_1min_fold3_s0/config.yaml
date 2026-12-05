@@ -1,0 +1,26 @@
+run_name: crossformer_ffill_1min
+task: grid
+seed: 0
+deterministic: true
+device: auto
+data:
+  regime: ffill_1min
+model:
+  name: crossformer
+  d_model: 64
+  n_heads: 2
+  e_layers: 3
+  d_ff: 512
+  patch_len: 30
+  factor: 3
+  dropout: 0.1
+train:
+  batch_size: 32
+  eval_batch_size: 512
+  lr: 0.001
+  weight_decay: 0.01
+  warmup_frac: 0.05
+  max_epochs: 100
+  patience: 10
+  mixed_precision: true
+fold: fold3
