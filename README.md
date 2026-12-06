@@ -1,6 +1,6 @@
 <div align="center">
 
-# Native-Rate versus Common-Grid Models for 1–60 min PV Power Forecasting
+# Native-Rate Multi-Resolution Forecasting of Utility-Scale PV Power and Ramps
 
 **Multi-resolution, probabilistic, minute-ahead forecasting of a 1640 MWac PV plant**
 
